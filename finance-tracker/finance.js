@@ -61,39 +61,58 @@ function getLargestExpense() {
 
   return largestExpense;
 }
-
 function printAllTransactions() {
-  for (const transaction of transactions) {
-    if (transaction.type === 'income') {
-      console.log(chalk.green(transaction.description));
-    } else {
-      console.log(chalk.red(transaction.description));
-    }
+  console.log(chalk.bold('\nALL TRANSACTIONS'));
 
-    console.log(transaction.amount);
+  for (const transaction of transactions) {
+    console.log(chalk.bold(`ID: ${transaction.id}`));
+    if (transaction.type === 'income') {
+      console.log(chalk.green('[INCOME]'));
+    } else {
+      console.log(chalk.red('[EXPENSE]'));
+    }
+    console.log(transaction.description);
+    console.log(`Amount: €${transaction.amount}`);
     console.log(chalk.yellow(transaction.category));
   }
 }
 
 function printSummary() {
   console.log(chalk.bold('FINANCE SUMMARY'));
-  console.log(chalk.bold.green('Total Income:'), chalk.green(getTotalIncome()));
-  console.log(chalk.bold.red('Total Expenses:'), chalk.red(getTotalExpenses()));
+
+  console.log(
+    chalk.bold.green('Total Income:'),
+    chalk.green(`€${getTotalIncome()}`)
+  );
+
+  console.log(
+    chalk.bold.red('Total Expenses:'),
+    chalk.red(`€${getTotalExpenses()}`)
+  );
+
   if (getBalance() >= 0) {
-    console.log(chalk.bold.cyan('Current Balance:'), chalk.cyan(getBalance()));
+    console.log(
+      chalk.bold.cyan('Current Balance:'),
+      chalk.cyan(`€${getBalance()}`)
+    );
   } else {
-    console.log(chalk.bold.red('Current Balance:'), chalk.red(getBalance()));
+    console.log(
+      chalk.bold.red('Current Balance:'),
+      chalk.red(`€${getBalance()}`)
+    );
   }
+
   console.log(
     chalk.bold('Number of Transactions:'),
     chalk.bold(transactions.length)
   );
+
   const largestExpense = getLargestExpense();
 
   console.log(
     chalk.bold('Largest Expense:'),
     largestExpense.description,
-    chalk.red(largestExpense.amount)
+    chalk.red(`€${largestExpense.amount}`)
   );
 }
 module.exports = {
