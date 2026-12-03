@@ -9,7 +9,5 @@ finance.addTransaction({
   description: 'Performance bonus',
   date: '2025-01-20',
 });
-console.log(finance.getTransactionsByCategory('food'));
 finance.printAllTransactions();
-
 finance.printSummary();
