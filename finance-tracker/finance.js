@@ -90,15 +90,16 @@ function printSummary() {
     chalk.red(`€${getTotalExpenses()}`)
   );
 
-  if (getBalance() >= 0) {
+  const balance = getBalance();
+  if (balance >= 0) {
     console.log(
       chalk.bold.cyan('Current Balance:'),
-      chalk.cyan(`€${getBalance()}`)
+      chalk.cyan(`€${balance}`)
     );
   } else {
     console.log(
       chalk.bold.red('Current Balance:'),
-      chalk.red(`€${getBalance()}`)
+      chalk.red(`€${balance}`)
     );
   }
 
